@@ -8,12 +8,20 @@ public static class Arrays
     /// <returns>array of doubles that are the multiples of the supplied number</returns>
     public static double[] MultiplesOf(double number, int length)
     {
-        // TODO Problem 1 Start
-        // Remember: Using comments in your program, write down your process for solving this problem
-        // step by step before you write the code. The plan should be clear enough that it could
-        // be implemented by another person.
+        // Step 1: Set a new fixed array.
+        // Step 2: Loop through every item in the array.
+        // Step 3: For each item multiply it by the itteration, so first loop multiply by one then two and so on.
+        // Step 4: Store each calculated multiple into the result.
+        // Step 5: Return the completed result.
 
-        return []; // replace this return statement with your own
+        double[] result = new double[length];
+
+        for (int i = 0; i < length; i++)
+        {
+            result[i] = number * (i + 1);
+        }
+
+        return result;
     }
 
     /// <summary>
@@ -25,6 +33,18 @@ public static class Arrays
     /// </summary>
     public static void RotateListRight(List<int> data, int amount)
     {
+            // Step 1: Set value amount as iterations throught he loop.
+            // Step 2: Save the last item.
+            // Step 3: Remove the last item.
+            // Step 4: Insert it at the beginning.
+            // Step 5: Loop.
+
+            for (int i = 0; i < amount; i++)
+            {
+                int last = data[data.Count - 1];
+                data.RemoveAt(data.Count - 1);
+                data.Insert(0, last);
+            }
         // TODO Problem 2 Start
         // Remember: Using comments in your program, write down your process for solving this problem
         // step by step before you write the code. The plan should be clear enough that it could

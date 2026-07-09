@@ -3,34 +3,93 @@
 /// added and allows customers to be serviced.
 /// </summary>
 public class CustomerService {
-    public static void Run() {
-        // Example code to see what's in the customer service queue:
-        // var cs = new CustomerService(10);
-        // Console.WriteLine(cs);
-
-        // Test Cases
-
+    public static void Run(){
         // Test 1
-        // Scenario: 
-        // Expected Result: 
+        // Scenario: Create queue with invalid size (0)
+        // Expected Result: Queue defaults to size 10
         Console.WriteLine("Test 1");
-
-        // Defect(s) Found: 
+        var cs1 = new CustomerService(0);
+        Console.WriteLine(cs1);
+        // Defect Found: None
 
         Console.WriteLine("=================");
 
         // Test 2
-        // Scenario: 
-        // Expected Result: 
+        // Scenario: Create queue with valid size
+        // Expected Result: Queue size should be 5
         Console.WriteLine("Test 2");
-
-        // Defect(s) Found: 
+        var cs2 = new CustomerService(5);
+        Console.WriteLine(cs2);
+        // Defect Found: None
 
         Console.WriteLine("=================");
 
-        // Add more Test Cases As Needed Below
-    }
+        // Test 3
+        // Scenario: Add a customer
+        // Expected Result: Customer added and queue size becomes 1
+        Console.WriteLine("Test 3");
+        var cs3 = new CustomerService(5);
 
+        // Manually enter:
+        // John Smith
+        // A123
+        // Password Reset
+        cs3.AddNewCustomer();
+        Console.WriteLine(cs3);
+
+        // Defect Found: None
+
+        Console.WriteLine("=================");
+
+        // Test 4
+        // Scenario: Fill queue and attempt to add one more customer
+        // Expected Result: Error message displayed
+        Console.WriteLine("Test 4");
+        var cs4 = new CustomerService(2);
+
+        // Enter three customers
+        cs4.AddNewCustomer();
+        cs4.AddNewCustomer();
+        cs4.AddNewCustomer();
+
+        Console.WriteLine(cs4);
+
+        // Defect Found:
+        // Queue allows one extra customer because
+        // AddNewCustomer uses > instead of >=
+
+        Console.WriteLine("=================");
+
+        // Test 5
+        // Scenario: Serve customer from queue containing two customers
+        // Expected Result: First customer added is displayed and removed
+        Console.WriteLine("Test 5");
+        var cs5 = new CustomerService(5);
+
+        cs5.AddNewCustomer();
+        cs5.AddNewCustomer();
+
+        cs5.ServeCustomer();
+        Console.WriteLine(cs5);
+
+        // Defect Found:
+        // ServeCustomer removes first customer before displaying it,
+        // causing the second customer to be displayed.
+
+        Console.WriteLine("=================");
+
+        // Test 6
+        // Scenario: Serve customer when queue is empty
+        // Expected Result: Error message displayed
+        Console.WriteLine("Test 6");
+        var cs6 = new CustomerService(5);
+
+        cs6.ServeCustomer();
+
+        // Defect Found:
+        // ArgumentOutOfRangeException occurs because
+        // queue is empty and RemoveAt(0) is called.
+    }
     private readonly List<Customer> _queue = new();
     private readonly int _maxSize;
 
@@ -67,7 +126,7 @@ public class CustomerService {
     /// </summary>
     private void AddNewCustomer() {
         // Verify there is room in the service queue
-        if (_queue.Count > _maxSize) {
+        if (_queue.Count >= _maxSize) {
             Console.WriteLine("Maximum Number of Customers in Queue.");
             return;
         }
@@ -88,8 +147,12 @@ public class CustomerService {
     /// Dequeue the next customer and display the information.
     /// </summary>
     private void ServeCustomer() {
-        _queue.RemoveAt(0);
+        if (_queue.Count == 0){
+            Console.WriteLine("No customers in queue.");
+            return;}
+        
         var customer = _queue[0];
+        _queue.RemoveAt(0);
         Console.WriteLine(customer);
     }
 
